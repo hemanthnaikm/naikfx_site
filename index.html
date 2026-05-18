@@ -344,6 +344,36 @@ function searchTemplates() {
 
 </script>
 
+<!-- Visitors count -->
+<div id="visitor-box">
+
+    Visitors :
+    <span id="visitor-count">0</span>
+
+</div>
+<script>
+
+let count =
+localStorage.getItem("visitorCount");
+
+if(count == null){
+
+    count = 0;
+}
+
+count++;
+
+localStorage.setItem(
+    "visitorCount",
+    count
+);
+
+document.getElementById(
+    "visitor-count"
+).innerText = count;
+
+</script>
+
 </body>
 
 </html>
