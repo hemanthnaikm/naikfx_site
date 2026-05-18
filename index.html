@@ -99,8 +99,6 @@ h3{
 
     width:100%;
 
-    aspect-ratio:9/16;
-
     background:black;
 
     border-radius:12px;
@@ -108,6 +106,12 @@ h3{
     overflow:hidden;
 
     margin-top:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
 }
 
 /* IMAGE */
@@ -116,9 +120,11 @@ h3{
 
     width:100%;
 
-    height:100%;
+    height:auto;
 
-    object-fit:cover;
+    max-height:700px;
+
+    object-fit:contain;
 
     display:block;
 }
@@ -129,9 +135,11 @@ h3{
 
     width:100%;
 
-    height:100%;
+    height:auto;
 
-    object-fit:cover;
+    max-height:700px;
+
+    object-fit:contain;
 
     display:block;
 }
@@ -169,6 +177,29 @@ a{
     font-weight:bold;
 }
 
+/* VISITOR BOX */
+
+#visitor-box{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    font-size:20px;
+
+    background:#151515;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    width:250px;
+
+    margin-left:auto;
+
+    margin-right:auto;
+}
+
 /* MOBILE */
 
 @media(max-width:600px){
@@ -195,10 +226,12 @@ a{
 
 <br>
 
-<h3>NAIKFX_ the Kannada Editing Site
-      <br>
-      Vibe of Kannadigaru<br>
-      <b>"ಜೈ ಕನ್ನಡ, ಜೈ ಕರ್ನಾಟಕ"</b>
+<h3>
+NAIKFX_ the Kannada Editing Site
+<br>
+Vibe of Kannadigaru
+<br>
+<b>"ಜೈ ಕನ್ನಡ, ಜೈ ಕರ್ನಾಟಕ"</b>
 </h3>
 
 <br>
@@ -224,7 +257,6 @@ the things which satisfies You.
 
 <!-- TEMPLATE GRID -->
 
-
 <div class="templates">
 
 
@@ -242,14 +274,26 @@ the things which satisfies You.
 
     <div class="media-box">
 
-        <img src="/WhatsApp Image 2026-05-17 at 7.19.06 PM.jpeg">
+        <img src="WhatsApp Image 2026-05-17 at 7.19.06 PM.jpeg">
 
     </div>
-</br>
- <p>New Classic Editing.This is especially made up for Kannadathis</p>
-</br>
-  ಮುಖ್ಯವಾಗಿ ಕನ್ನಡ ಹುಡುಗಿರಿಗಾಗಿ (Prettiest Video)
-</br>
+
+    <br>
+
+    <p>
+
+    New Classic Editing.
+    This is especially made up for Kannadathis.
+
+    <br><br>
+
+    ಮುಖ್ಯವಾಗಿ ಕನ್ನಡ ಹುಡುಗಿರಿಗಾಗಿ
+    (Prettiest Video)
+
+    </p>
+
+    <br>
+
     <table>
 
         <tr>
@@ -294,14 +338,10 @@ the things which satisfies You.
     </table>
 
 </div>
-    </br>
-    
-
-</div>
-<div class="templates">
 
 
-<!-- App -->
+
+<!-- CARD 2 -->
 
 <div class="template-card"
 
@@ -315,11 +355,12 @@ the things which satisfies You.
 
     <div class="media-box">
 
-        <img src="/WhatsApp Image 2026-05-18 at 2.45.56 PM.jpeg">
+        <img src="WhatsApp Image 2026-05-18 at 2.45.56 PM.jpeg">
 
     </div>
 
-</br>
+    <br>
+
     <table>
 
         <tr>
@@ -329,7 +370,7 @@ the things which satisfies You.
 
         <tr>
 
-            <td>Alight Motin Pro</td>
+            <td>Alight Motion Pro</td>
 
             <td>
 
@@ -346,7 +387,7 @@ the things which satisfies You.
 
         <tr>
 
-            <td>Alight Motion Pro </td>
+            <td>Alternate Link</td>
 
             <td>
 
@@ -362,10 +403,6 @@ the things which satisfies You.
         </tr>
 
     </table>
-
-</div>
-    </br>
-    
 
 </div>
 
@@ -415,33 +452,29 @@ function searchTemplates() {
 
 </script>
 
-<!-- Visitors count -->
+
+<!-- VISITOR COUNTER -->
+
 <div id="visitor-box">
 
-    Visitors :
-    <span id="visitor-count">0</span>
+Visitors :
+<span id="visitor-count">0</span>
 
 </div>
+
 <script>
 
-let count =
-localStorage.getItem("visitorCount");
+fetch('https://api.countapi.xyz/hit/naikfx/visits')
 
-if(count == null){
+.then((response) => response.json())
 
-    count = 0;
-}
-
-count++;
-
-localStorage.setItem(
-    "visitorCount",
-    count
-);
+.then((data) => {
 
 document.getElementById(
-    "visitor-count"
-).innerText = count;
+"visitor-count"
+).innerText = data.value;
+
+})
 
 </script>
 
