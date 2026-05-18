@@ -59,3 +59,23 @@ searchBar {
   
   display: block;
 }
+#visitor-box{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-size:20px;
+
+    background:#151515;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    width:220px;
+
+    margin-left:auto;
+
+    margin-right:auto;
+}
