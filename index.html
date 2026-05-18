@@ -657,17 +657,45 @@ Visitors :
 
 /* VISITOR COUNT */
 
-fetch('https://api.countapi.xyz/hit/naikfx/visits')
+<script>
 
-.then((response) => response.json())
+async function updateVisitors(){
 
-.then((data) => {
+try{
+
+const response =
+await fetch(
+'https://api.countapi.xyz/hit/naikfxhub/visits'
+);
+
+const data =
+await response.json();
 
 document.getElementById(
 "visitor-count"
 ).innerText = data.value;
 
-})
+}
+
+catch(error){
+
+document.getElementById(
+"visitor-count"
+).innerText = "Error";
+
+}
+
+}
+
+/* LOAD COUNT */
+
+updateVisitors();
+
+/* AUTO REFRESH EVERY 5 SECONDS */
+
+setInterval(updateVisitors, 5000);
+
+</script>
 
 
 /* SECRET OPEN */
