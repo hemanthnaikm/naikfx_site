@@ -669,11 +669,11 @@ function searchTemplates() {
 style="
 margin-top:30px;
 text-align:center;
-font-size:20px;
+font-size:10px;
 background:#151515;
 padding:15px;
 border-radius:12px;
-width:250px;
+width:150px;
 margin-left:auto;
 margin-right:auto;
 color:white;
@@ -729,61 +729,7 @@ function(){
 document.getElementById(
 "visitor-count"
 ).innerText = visitorCount;
-
 });
-
-</script>
-      
-
-
-<!-- VISITOR SECTION -->
-
-<div id="visitor-box"
-
-style="
-margin-top:30px;
-text-align:center;
-font-size:15px;
-background:#151515;
-padding:15px;
-border-radius:12px;
-width:250px;
-margin-left:auto;
-margin-right:auto;
-">
-
-Visitors :
-<span id="visitor-count">0</span>
-
-</div>
-
-
-<!-- VISITOR SCRIPT -->
-
-<script>
-
-fetch('https://api.countapi.xyz/hit/naikfx/visits')
-
-.then((response) => response.json())
-
-.then((data) => {
-
-document.getElementById(
-"visitor-count"
-).innerText = data.value;
-
-})
-
-.catch(() => {
-
-document.getElementById(
-"visitor-count"
-).innerText = "0";
-
-});
-
-</script>
-
 </script>
 <!-- INSTAGRAM POPUP -->
 
