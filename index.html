@@ -762,6 +762,91 @@ updateVisitors
 );
 
 </script>
+<!-- PREMIUM VISITOR COUNTER -->
+
+<div id="visitor-box">
+
+👁 Visitors :
+<span id="visitor-count">0</span>
+
+</div>
+
+
+<style>
+
+#visitor-box{
+
+margin-top:40px;
+
+text-align:center;
+
+font-size:22px;
+
+background:#151515;
+
+padding:18px;
+
+border-radius:18px;
+
+width:260px;
+
+margin-left:auto;
+
+margin-right:auto;
+
+color:white;
+
+font-weight:bold;
+
+box-shadow:
+0 0 20px rgba(0,0,0,0.5);
+
+}
+
+#visitor-count{
+
+color:#00bfff;
+
+font-size:26px;
+
+}
+
+</style>
+
+
+<script>
+
+async function updateVisitors(){
+
+try{
+
+const response =
+await fetch(
+"https://api.countapi.xyz/hit/naikfx_global/visits"
+);
+
+const data =
+await response.json();
+
+document.getElementById(
+"visitor-count"
+).innerText = data.value;
+
+}
+
+catch(error){
+
+document.getElementById(
+"visitor-count"
+).innerText = "1";
+
+}
+
+}
+
+window.onload = updateVisitors;
+
+</script>
 <!-- VISITOR COUNTER -->
 
 <script src="https://elfsightcdn.com/platform.js" async></script>
