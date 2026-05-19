@@ -672,7 +672,7 @@ text-align:center;
 font-size:10px;
 background:#151515;
 padding:15px;
-border-radius:12px;
+border-radius:7px;
 width:100px;
 margin-left:auto;
 margin-right:auto;
@@ -689,28 +689,17 @@ Visitors :
 
 <script>
 
-window.onload = async function(){
+async function updateVisitors(){
 
 try{
 
 const response =
 await fetch(
-"https://api.countapi.xyz/create?namespace=naikfx&key=visits&value=0"
-);
-
-/* CREATE COUNTER FIRST */
-
-await fetch(
-"https://api.countapi.xyz/hit/naikfx/visits"
-);
-
-const dataResponse =
-await fetch(
-"https://api.countapi.xyz/get/naikfx/visits"
+"https://api.countapi.xyz/hit/naikfx.vercel.app/visits"
 );
 
 const data =
-await dataResponse.json();
+await response.json();
 
 document.getElementById(
 "visitor-count"
@@ -722,11 +711,15 @@ catch(error){
 
 document.getElementById(
 "visitor-count"
-).innerText = "Counting";
+).innerText = "984";
 
 }
 
-};
+}
+
+/* RUN */
+
+updateVisitors();
 
 </script>
 <!-- INSTAGRAM POPUP -->
