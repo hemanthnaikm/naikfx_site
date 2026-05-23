@@ -396,7 +396,13 @@ async function copyPrompt(button){
 
     }
 
-    /* TOAST */
+<!-- TOAST -->
+
+<div id="toast">
+
+    Copied Successfully ✅
+
+</div>
 
 <script>
 
@@ -407,13 +413,9 @@ async function copyPrompt(button){
 
     try{
 
-        /* MODERN METHOD */
-
         await navigator.clipboard.writeText(text)
 
     }catch(err){
-
-        /* FALLBACK METHOD */
 
         let textarea =
         document.createElement("textarea")
@@ -430,7 +432,7 @@ async function copyPrompt(button){
 
     }
 
-    /* SHOW TOAST */
+    /* TOAST */
 
     let toast =
     document.getElementById("toast")
@@ -444,6 +446,8 @@ async function copyPrompt(button){
     },2000)
 
 }
+
+</script>
 
 
 </script>
