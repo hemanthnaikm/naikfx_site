@@ -341,11 +341,6 @@ the things which satisfies You.
 
 
     <!-- PROMPT -->
-
-    <tr>
-
-        <td>Prompt</td>
-
 <tr>
 
     <td>Prompt</td>
@@ -808,16 +803,19 @@ function searchTemplates() {
 </div>
 <script>
 
-function copyPrompt(id){
+<script>
 
-    let text =
-    document.getElementById(id).innerText
+function copyPrompt(button){
+
+    let text = button.getAttribute("data-text")
 
     navigator.clipboard.writeText(text)
 
-    alert("Copied ✅")
+    alert("Prompt Copied ✅")
 
 }
+
+</script>
 
 </script>
 <!-- INSTAGRAM POPUP -->
