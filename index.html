@@ -380,11 +380,27 @@ function copyPrompt(button){
 
     document.body.removeChild(textarea)
 
-    alert("Copied ✅")
+    /* TOAST */
+
+    let toast =
+    document.getElementById("toast")
+
+    toast.classList.add("show")
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show")
+
+    },2000)
 
 }
 
 </script>
+<div id="toast">
+
+    Copied Successfully ✅
+
+</div>
 
     <!-- FONT -->
 
