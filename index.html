@@ -361,7 +361,20 @@ the things which satisfies You.
 
 </tr>
 
-    </tr>
+<script>
+
+function copyPrompt(id){
+
+    let text =
+    document.getElementById(id).innerText
+
+    navigator.clipboard.writeText(text)
+
+    alert("Copied ✅")
+
+}
+
+</script>
 
 
     <!-- FONT -->
@@ -386,20 +399,6 @@ the things which satisfies You.
 </table>
 
 
-<script>
-
-function copyPrompt(id){
-
-    let text =
-    document.getElementById(id).innerText
-
-    navigator.clipboard.writeText(text)
-
-    alert("Copied ✅")
-
-}
-
-</script>
 </div>
 
 <!-- CARD 3 -->
