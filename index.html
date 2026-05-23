@@ -361,21 +361,30 @@ the things which satisfies You.
 
 </tr>
 
+
 <script>
 
-function copyPrompt(id){
+function copyPrompt(button){
 
-    let text =
-    document.getElementById(id).innerText
+    let text = button.getAttribute("data-text")
 
-    navigator.clipboard.writeText(text)
+    let textarea = document.createElement("textarea")
+
+    textarea.value = text
+
+    document.body.appendChild(textarea)
+
+    textarea.select()
+
+    document.execCommand("copy")
+
+    document.body.removeChild(textarea)
 
     alert("Copied ✅")
 
 }
 
 </script>
-
 
     <!-- FONT -->
 
