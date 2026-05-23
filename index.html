@@ -366,21 +366,34 @@ the things which satisfies You.
 
 <script>
 
-function copyPrompt(button){
+async function copyPrompt(button){
 
     let text = button.getAttribute("data-text")
 
-    let textarea = document.createElement("textarea")
+    try{
 
-    textarea.value = text
+        /* MODERN METHOD */
 
-    document.body.appendChild(textarea)
+        await navigator.clipboard.writeText(text)
 
-    textarea.select()
+    }catch(err){
 
-    document.execCommand("copy")
+        /* FALLBACK METHOD */
 
-    document.body.removeChild(textarea)
+        let textarea =
+        document.createElement("textarea")
+
+        textarea.value = text
+
+        document.body.appendChild(textarea)
+
+        textarea.select()
+
+        document.execCommand("copy")
+
+        document.body.removeChild(textarea)
+
+    }
 
     /* TOAST */
 
@@ -398,7 +411,6 @@ function copyPrompt(button){
 }
 
 </script>
-
     <!-- FONT -->
 
     <tr>
