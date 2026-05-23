@@ -349,12 +349,13 @@ the things which satisfies You.
     <td>
 
         <button
+        class="copy-btn"
 
         data-text="A realistic cinematic wide shot during golden hour in a lush rural setting. In the foreground, a young man with a short beard and a white button-down shirt sits on a weathered stone bench, looking to his left. Beside him, sitting on the same bench, is a glowing, ethereal white neon outline of a young woman, appearing like a translucent ghost or a memory. The background features a traditional three-story South Indian 'Thotti Mane' house with a tiled roof, surrounded by tall palm trees and dense greenery under a warm, hazy sunset sky. The lighting is soft and nostalgic"
 
         onclick="copyPrompt(this)">
 
-            COPY
+            Copy
 
         </button>
 
@@ -397,6 +398,40 @@ async function copyPrompt(button){
 
     /* TOAST */
 
+<script>
+
+async function copyPrompt(button){
+
+    let text =
+    button.getAttribute("data-text")
+
+    try{
+
+        /* MODERN METHOD */
+
+        await navigator.clipboard.writeText(text)
+
+    }catch(err){
+
+        /* FALLBACK METHOD */
+
+        let textarea =
+        document.createElement("textarea")
+
+        textarea.value = text
+
+        document.body.appendChild(textarea)
+
+        textarea.select()
+
+        document.execCommand("copy")
+
+        document.body.removeChild(textarea)
+
+    }
+
+    /* SHOW TOAST */
+
     let toast =
     document.getElementById("toast")
 
@@ -409,6 +444,7 @@ async function copyPrompt(button){
     },2000)
 
 }
+
 
 </script>
     <!-- FONT -->
