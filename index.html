@@ -551,55 +551,29 @@ async function copyPrompt(button){
 
 <!-- CSS -->
 
-<style>
-
-/* COPY BUTTON */
-
-.copy-btn{
-
-    background:none;
-
-    border:none;
-
-    color:#00bfff;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-    transition:0.3s;
-}
-
-.copy-btn:hover{
-
-    color:white;
-}
-
-/* TOAST */
 #toast{
 
     position:fixed;
 
-    top:50%;
+    top:30px;
+
     left:50%;
 
-    transform:translate(-50%,-50%) scale(0.8);
+    transform:translateX(-50%) translateY(-20px);
 
-    background:#111;
+    background:#00bfff;
+    color:black;
 
-    color:white;
 
-    padding:18px 30px;
+    padding:15px 25px;
 
-    border-radius:15px;
+    border-radius:12px;
 
     border:1px solid cyan;
 
-    box-shadow:0 0 25px rgba(0,255,255,0.4);
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
 
-    font-size:18px;
+    font-size:16px;
 
     font-weight:bold;
 
@@ -607,7 +581,7 @@ async function copyPrompt(button){
 
     visibility:hidden;
 
-    transition:0.3s ease;
+    transition:0.4s ease;
 
     z-index:999999;
 }
@@ -618,11 +592,10 @@ async function copyPrompt(button){
 
     visibility:visible;
 
-    transform:translate(-50%,-50%) scale(1);
+    transform:translateX(-50%) translateY(0);
 
 }
-
-</style>
+    </style>
     </script>
     <!-- FONT -->
 
