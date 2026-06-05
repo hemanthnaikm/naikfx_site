@@ -491,7 +491,7 @@ No smile. No additional accessories. No background visible. No text. No logos. N
 
 </tr>
 
-<style>
+
 <!-- TOAST -->
 
 <div id="toast">
@@ -551,29 +551,55 @@ async function copyPrompt(button){
 
 <!-- CSS -->
 
+<style>
+
+/* COPY BUTTON */
+
+.copy-btn{
+
+    background:none;
+
+    border:none;
+
+    color:#00bfff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.copy-btn:hover{
+
+    color:white;
+}
+
+/* TOAST */
 #toast{
 
     position:fixed;
 
-    top:30px;
-
+    top:100%;
     left:50%;
 
-    transform:translateX(-50%) translateY(-20px);
+    transform:translate(-50%,-50%) scale(0.8);
 
-    background:#00bfff;
-    color:black;
+    background:#111;
 
+    color:white;
 
-    padding:15px 25px;
+    padding:18px 30px;
 
-    border-radius:12px;
+    border-radius:15px;
 
     border:1px solid cyan;
 
-    box-shadow:0 0 20px rgba(0,255,255,0.3);
+    box-shadow:0 0 25px rgba(0,255,255,0.4);
 
-    font-size:16px;
+    font-size:18px;
 
     font-weight:bold;
 
@@ -581,7 +607,7 @@ async function copyPrompt(button){
 
     visibility:hidden;
 
-    transition:0.4s ease;
+    transition:0.3s ease;
 
     z-index:999999;
 }
@@ -592,10 +618,11 @@ async function copyPrompt(button){
 
     visibility:visible;
 
-    transform:translateX(-50%) translateY(0);
+    transform:translate(-50%,-50%) scale(1);
 
 }
-    </style>
+
+</style>
     </script>
     <!-- FONT -->
 
