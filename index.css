@@ -86,7 +86,7 @@ searchBar {
     position:fixed;
 
     top:30px;
-    left:50%;
+    right:30px;
 
     background:#111;
 
