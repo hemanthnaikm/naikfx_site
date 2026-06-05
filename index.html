@@ -578,28 +578,27 @@ async function copyPrompt(button){
 }
 
 /* TOAST */
+
 #toast{
 
     position:fixed;
 
-    top:100%;
-    left:50%;
-
-    transform:translate(-50%,-50%) scale(0.8);
+    top:30px;
+    right:30px;
 
     background:#111;
 
     color:white;
 
-    padding:18px 30px;
+    padding:15px 25px;
 
-    border-radius:15px;
+    border-radius:12px;
 
     border:1px solid cyan;
 
-    box-shadow:0 0 25px rgba(0,255,255,0.4);
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
 
-    font-size:18px;
+    font-size:16px;
 
     font-weight:bold;
 
@@ -607,10 +606,14 @@ async function copyPrompt(button){
 
     visibility:hidden;
 
-    transition:0.3s ease;
+    transform:translateY(-20px);
+
+    transition:0.4s ease;
 
     z-index:999999;
 }
+
+/* SHOW TOAST */
 
 #toast.show{
 
@@ -618,8 +621,7 @@ async function copyPrompt(button){
 
     visibility:visible;
 
-    transform:translate(-50%,-50%) scale(1);
-
+    transform:translateY(0);
 }
 
 </style>
