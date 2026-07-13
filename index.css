@@ -79,46 +79,6 @@ searchBar {
 
     margin-right:auto;
 }
-/* TOAST MESSAGE */
-
-#toast{
-
-    position:fixed;
-
-    top:30px;
-    right:30px;
-
-    background:#111;
-
-    color:white;
-
-    padding:15px 25px;
-
-    border-radius:12px;
-
-    border:1px solid cyan;
-
-    box-shadow:0 0 20px rgba(0,255,255,0.3);
-
-    font-size:16px;
-
-    opacity:0;
-
-    transform:translateY(30px);
-
-    transition:0.4s;
-
-    z-index:9999;
-}
-
-/* SHOW TOAST */
-
-#toast.show{
-
-    opacity:1;
-
-    transform:translateY(0);
-}
 
 
 /* COPY BUTTON */
