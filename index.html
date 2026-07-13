@@ -819,6 +819,143 @@ the things which satisfies You.
 
     <br>
 
+
+
+<!-- TOAST -->
+
+<div id="toast">
+
+    Copied Successfully ✅
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+async function copyPrompt(button){
+
+    let text =
+    button.getAttribute("data-text")
+
+    try{
+
+        await navigator.clipboard.writeText(text)
+
+    }catch(err){
+
+        let textarea =
+        document.createElement("textarea")
+
+        textarea.value = text
+
+        document.body.appendChild(textarea)
+
+        textarea.select()
+
+        document.execCommand("copy")
+
+        document.body.removeChild(textarea)
+
+    }
+
+    /* SHOW TOAST */
+
+    let toast =
+    document.getElementById("toast")
+
+    toast.classList.add("show")
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show")
+
+    },2000)
+
+}
+
+</script>
+
+
+<!-- CSS -->
+
+<style>
+
+/* COPY BUTTON */
+
+.copy-btn{
+
+    background:none;
+
+    border:none;
+
+    color:#00bfff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.copy-btn:hover{
+
+    color:white;
+}
+
+/* TOAST */
+
+#toast{
+
+    position:fixed;
+
+    top:30px;
+    left:45%;
+
+    background:#111;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:12px;
+
+    border:1px solid cyan;
+
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(-20px);
+
+    transition:0.4s ease;
+
+    z-index:999999;
+}
+
+/* SHOW TOAST */
+
+#toast.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+}
+
+</style>
+    </script>
+
 <!-- SEARCH SCRIPT -->
 
 <script>
