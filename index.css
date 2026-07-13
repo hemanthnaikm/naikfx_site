@@ -119,3 +119,75 @@ searchBar {
 
     transform:translateY(0);
 }
+
+
+/* COPY BUTTON */
+
+.copy-btn{
+
+    background:none;
+
+    border:none;
+
+    color:#00bfff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.copy-btn:hover{
+
+    color:#ffffff;
+
+}
+
+
+/* TOAST */
+
+#toast{
+
+    position:fixed;
+
+    top:20px;
+
+    left:50%;
+
+    transform:translateX(-50%) translateY(-30px);
+
+    background:#111;
+
+    color:#fff;
+
+    padding:14px 25px;
+
+    border-radius:12px;
+
+    border:1px solid #00bfff;
+
+    font-weight:bold;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:999999;
+
+}
+
+#toast.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateX(-50%) translateY(0);
+
+}
