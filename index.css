@@ -81,66 +81,7 @@ searchBar {
 }
 
 
-/* COPY BUTTON */
 
-.copy-btn{
-
-    background:none;
-
-    border:none;
-
-    color:#00bfff;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.copy-btn:hover{
-
-    color:#ffffff;
-
-}
-
-
-/* TOAST */
-
-#toast{
-
-    position:fixed;
-
-    top:20px;
-
-    left:50%;
-
-    transform:translateX(-50%) translateY(-30px);
-
-    background:#111;
-
-    color:#fff;
-
-    padding:14px 25px;
-
-    border-radius:12px;
-
-    border:1px solid #00bfff;
-
-    font-weight:bold;
-
-    opacity:0;
-
-    visibility:hidden;
-
-    transition:.3s;
-
-    z-index:999999;
-
-}
 <!-- CSS -->
 
 <style>
@@ -217,6 +158,68 @@ searchBar {
 }
 
 </style>
+
+#nav-widget{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:120px;   /* Places it above the chat widget */
+
+    width:62px;
+
+    background:#fff;
+
+    border-radius:32px;
+
+    padding:8px 0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:8px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+
+    z-index:9999;
+
+}
+
+#nav-widget button{
+
+    width:46px;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#111;
+
+    color:#fff;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#nav-widget button:hover{
+
+    transform:scale(1.08);
+
+    background:#00bfff;
+
+    color:#000;
+
+}
 
 /* PAGE WIDGET */
 
