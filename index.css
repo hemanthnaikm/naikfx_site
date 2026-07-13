@@ -238,41 +238,5 @@ searchBar {
 
 }
 
-/* BUTTONS */
 
-#page-widget button{
-
-    width:52px;
-
-    height:52px;
-
-    border:none;
-
-    border-radius:16px;
-
-    background:rgba(25,25,25,.92);
-
-    backdrop-filter:blur(10px);
-
-    color:#00bfff;
-
-    font-size:22px;
-
-    cursor:pointer;
-
-    box-shadow:0 0 18px rgba(0,191,255,.25);
-
-    transition:.3s;
-
-}
-
-#page-widget button:hover{
-
-    background:#00bfff;
-
-    color:#000;
-
-    transform:scale(1.08);
-
-}
 
