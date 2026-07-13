@@ -1143,6 +1143,71 @@ footer a{
     <button id="refreshBtn" title="Refresh">🔄</button>
 
 </div>
+<script>
+
+const topBtn=document.getElementById("topBtn");
+const bottomBtn=document.getElementById("bottomBtn");
+const refreshBtn=document.getElementById("refreshBtn");
+
+window.addEventListener("scroll",()=>{
+
+    const scrollTop=window.scrollY;
+
+    const pageHeight=document.documentElement.scrollHeight-window.innerHeight;
+
+    if(scrollTop>300){
+
+        topBtn.style.display="block";
+
+    }else{
+
+        topBtn.style.display="none";
+
+    }
+
+    if(scrollTop<pageHeight-300){
+
+        bottomBtn.style.display="block";
+
+    }else{
+
+        bottomBtn.style.display="none";
+
+    }
+
+});
+
+topBtn.onclick=()=>{
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+bottomBtn.onclick=()=>{
+
+    window.scrollTo({
+
+        top:document.body.scrollHeight,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+refreshBtn.onclick=()=>{
+
+    location.reload();
+
+};
+
+</script>
 
 <!-- Start of OpenWidget (www.openwidget.com) code -->
 <script>
