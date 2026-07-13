@@ -1144,6 +1144,74 @@ footer a{
 <noscript>You need to <a href="https://www.openwidget.com/enable-javascript" rel="noopener nofollow">enable JavaScript</a> to use the communication tool powered by <a href="https://www.openwidget.com/" rel="noopener nofollow" target="_blank">OpenWidget</a></noscript>
 <!-- End of OpenWidget code -->
 
+<!-- PAGE NAVIGATION WIDGET -->
+
+<div id="page-widget">
+
+    <button id="goTop" title="Go to Top">
+        ⬆
+    </button>
+
+    <button id="goBottom" title="Go to Bottom">
+        ⬇
+    </button>
+
+    <button id="refreshPage" title="Refresh">
+        🔄
+    </button>
+
+</div>
+<script>
+
+const topBtn=document.getElementById("goTop");
+const bottomBtn=document.getElementById("goBottom");
+const refreshBtn=document.getElementById("refreshPage");
+
+function updateWidget(){
+
+    const scrollTop=window.scrollY;
+
+    const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+
+    topBtn.style.display=scrollTop>200?"block":"none";
+
+    bottomBtn.style.display=scrollTop<maxScroll-200?"block":"none";
+
+}
+
+window.addEventListener("scroll",updateWidget);
+
+window.addEventListener("load",updateWidget);
+
+topBtn.onclick=()=>{
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+bottomBtn.onclick=()=>{
+
+    window.scrollTo({
+
+        top:document.body.scrollHeight,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+refreshBtn.onclick=()=>{
+
+    location.reload();
+
+};
 
 </body>
 
