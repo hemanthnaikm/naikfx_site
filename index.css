@@ -218,69 +218,61 @@ searchBar {
 
 </style>
 
-/* FLOATING BUTTONS */
+/* PAGE WIDGET */
 
-.floating-buttons{
+#page-widget{
 
     position:fixed;
 
-    right:20px;
+    right:18px;
 
-    bottom:20px;
+    bottom:95px;
 
     display:flex;
 
     flex-direction:column;
 
-    gap:12px;
+    gap:10px;
 
     z-index:99999;
 
 }
 
-.floating-buttons button{
+/* BUTTONS */
 
-    width:55px;
+#page-widget button{
 
-    height:55px;
+    width:52px;
+
+    height:52px;
 
     border:none;
 
-    border-radius:50%;
+    border-radius:16px;
 
-    background:#111;
+    background:rgba(25,25,25,.92);
 
-    color:#fff;
+    backdrop-filter:blur(10px);
 
-    font-size:24px;
+    color:#00bfff;
+
+    font-size:22px;
 
     cursor:pointer;
 
-    box-shadow:0 0 15px rgba(0,191,255,.4);
+    box-shadow:0 0 18px rgba(0,191,255,.25);
 
     transition:.3s;
 
 }
 
-.floating-buttons button:hover{
+#page-widget button:hover{
 
     background:#00bfff;
 
     color:#000;
 
-    transform:scale(1.1);
-
-}
-
-#topBtn{
-
-    display:none;
-
-}
-
-#bottomBtn{
-
-    display:block;
+    transform:scale(1.08);
 
 }
 
