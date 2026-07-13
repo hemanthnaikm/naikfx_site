@@ -1132,50 +1132,44 @@ footer a{
 }
 
 </style>
-<!-- FLOATING BUTTONS -->
+<!-- PAGE NAVIGATION WIDGET -->
 
-<div class="floating-buttons">
+<div id="page-widget">
 
-    <button id="topBtn" title="Go to Top">⬆</button>
+    <button id="goTop" title="Go to Top">
+        ⬆
+    </button>
 
-    <button id="bottomBtn" title="Go to Bottom">⬇</button>
+    <button id="goBottom" title="Go to Bottom">
+        ⬇
+    </button>
 
-    <button id="refreshBtn" title="Refresh">🔄</button>
+    <button id="refreshPage" title="Refresh">
+        🔄
+    </button>
 
 </div>
 <script>
 
-const topBtn=document.getElementById("topBtn");
-const bottomBtn=document.getElementById("bottomBtn");
-const refreshBtn=document.getElementById("refreshBtn");
+const topBtn=document.getElementById("goTop");
+const bottomBtn=document.getElementById("goBottom");
+const refreshBtn=document.getElementById("refreshPage");
 
-window.addEventListener("scroll",()=>{
+function updateWidget(){
 
     const scrollTop=window.scrollY;
 
-    const pageHeight=document.documentElement.scrollHeight-window.innerHeight;
+    const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
 
-    if(scrollTop>300){
+    topBtn.style.display=scrollTop>200?"block":"none";
 
-        topBtn.style.display="block";
+    bottomBtn.style.display=scrollTop<maxScroll-200?"block":"none";
 
-    }else{
+}
 
-        topBtn.style.display="none";
+window.addEventListener("scroll",updateWidget);
 
-    }
-
-    if(scrollTop<pageHeight-300){
-
-        bottomBtn.style.display="block";
-
-    }else{
-
-        bottomBtn.style.display="none";
-
-    }
-
-});
+window.addEventListener("load",updateWidget);
 
 topBtn.onclick=()=>{
 
@@ -1206,8 +1200,6 @@ refreshBtn.onclick=()=>{
     location.reload();
 
 };
-
-</script>
 
 <!-- Start of OpenWidget (www.openwidget.com) code -->
 <script>
