@@ -75,8 +75,9 @@ async function copyPrompt(button){
         document.body.removeChild(textarea);
 
     }
-
-    showToast("Copied Successfully ✅");
+    
+    
+   showToast();
 
 }
 
