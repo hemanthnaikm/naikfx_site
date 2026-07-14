@@ -86,23 +86,19 @@ async function copyPrompt(button){
 // TOAST
 // ==========================================
 
-function showToast(message){
+function showToast(){
 
-    const toast=document.getElementById("toast");
+    const popup=document.getElementById("copy-popup");
 
-    if(!toast) return;
+    popup.classList.add("show");
 
-    toast.innerHTML=message;
+    clearTimeout(window.copyTimer);
 
-    toast.classList.add("show");
+    window.copyTimer=setTimeout(()=>{
 
-    clearTimeout(window.toastTimer);
+        popup.classList.remove("show");
 
-    window.toastTimer=setTimeout(()=>{
-
-        toast.classList.remove("show");
-
-    },2000);
+    },1800);
 
 }
 
