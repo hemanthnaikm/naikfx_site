@@ -1,470 +1,241 @@
+// ==========================================
+// NAIKFX SCRIPT
+// ==========================================
 
+// SEARCH
+function searchTemplates(){
 
-<script>
+    const input=document.getElementById("searchBar");
 
-function searchTemplates() {
+    if(!input) return;
 
-    let input =
-    document.getElementById("searchBar")
-    .value
-    .toLowerCase();
+    const value=input.value.toLowerCase().trim();
 
-    let cards =
-    document.querySelectorAll(".template-card");
+    const cards=document.querySelectorAll(".template-card");
 
-    cards.forEach(card => {
+    cards.forEach(card=>{
 
-        let name =
-        card.dataset.name.toLowerCase();
+        const name=(card.dataset.name||"").toLowerCase();
 
-        let category =
-        card.dataset.category.toLowerCase();
+        const category=(card.dataset.category||"").toLowerCase();
 
-        if (
-            name.includes(input) ||
-            category.includes(input)
-        ) {
+        const text=card.innerText.toLowerCase();
 
-            card.style.display = "block";
+        if(
+            name.includes(value) ||
+            category.includes(value) ||
+            text.includes(value)
+        ){
 
-        }
+            card.style.display="block";
 
-        else {
+        }else{
 
-            card.style.display = "none";
+            card.style.display="none";
 
         }
 
     });
 
 }
-</script>
 
-</div>
 
-
-
-<div id="insta-popup">
-
-    <img src="image/profilepic.jpeg"
-         alt="NAIKFX_">
-
-    <h2>
-
-        <a href="https://instagram.com/naikfx_"
-           target="_blank">
-
-           NAIKFX_
-
-        </a>
-
-    </h2>
-
-    <p>
-    Follow For More Premium Edits ✨
-    </p>
-
-</div>
-
-
-<style>
-
-/* POPUP BOX */
-
-#insta-popup{
-
-    position:fixed;
-
-    top:50%;
-
-    left:50%;
-
-    transform:translate(-50%,-50%) scale(0.8);
-
-    background:rgba(21,21,21,0.95);
-
-    backdrop-filter:blur(15px);
-
-    padding:28px;
-
-    border-radius:28px;
-
-    text-align:center;
-
-    z-index:9999;
-
-    width:320px;
-
-    box-shadow:
-    0 0 40px rgba(0,0,0,0.7);
-
-    border:
-    1px solid rgba(255,255,255,0.08);
-
-    opacity:0;
-
-    visibility:hidden;
-
-    transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
-}
-
-/* SHOW POPUP */
-
-#insta-popup.show{
-
-    opacity:1;
-
-    visibility:visible;
-
-    transform:
-    translate(-50%,-50%)
-    scale(1);
-}
-
-/* PROFILE IMAGE */
-
-#insta-popup img{
-
-    width:115px;
-
-    height:115px;
-
-    border-radius:50%;
-
-    object-fit:cover;
-
-    border:4px solid #ff2d75;
-
-    margin-bottom:18px;
-
-    box-shadow:
-    0 0 20px rgba(255,45,117,0.5);
-}
-
-/* USERNAME */
-
-#insta-popup h2{
-
-    margin-bottom:10px;
-
-    font-size:30px;
-}
-
-#insta-popup h2 a{
-
-    color:white;
-
-    text-decoration:none;
-
-    transition:0.3s;
-}
-
-#insta-popup h2 a:hover{
-
-    color:#ff2d75;
-}
-
-/* DESCRIPTION */
-
-#insta-popup p{
-
-    color:#cfcfcf;
-
-    font-size:15px;
-
-    line-height:1.5;
-}
-
-/* MOBILE */
-
-@media(max-width:600px){
-
-    #insta-popup{
-
-        width:90%;
-
-        padding:22px;
-    }
-
-    #insta-popup h2{
-
-        font-size:24px;
-    }
-
-}
-
-</style>
-
-
-<script>
-
-/* PROFESSIONAL SESSION POPUP */
-
-document.addEventListener(
-"DOMContentLoaded",
-function(){
-
-/* SHOW ONLY ONCE PER TAB SESSION */
-
-if(sessionStorage.getItem(
-"naikfx_popup_shown"
-)){
-
-return;
-
-}
-
-/* GET POPUP */
-
-const popup =
-document.getElementById(
-"insta-popup"
-);
-
-/* SHOW SMOOTHLY */
-
-setTimeout(() => {
-
-popup.classList.add(
-"show"
-);
-
-}, 400);
-
-
-/* HIDE AFTER 3 SECONDS */
-
-setTimeout(() => {
-
-popup.classList.remove(
-"show"
-);
-
-}, 3400);
-
-
-/* SAVE SESSION */
-
-sessionStorage.setItem(
-"naikfx_popup_shown",
-"true"
-);
-
-});
-
-</script>
-      
-<!-- FOOTER -->
-<footer>
-
-    © 2026 NAIKFX_
-
-    <br><br>
-
-    Follow :
-    
-    <a href="https://instagram.com/naikfx_"
-       target="_blank">
-
-       naikfx_
-
-    </a>
-
-</footer>
-
-
-<style>
-
-footer{
-
-    margin-top:50px;
-
-    text-align:center;
-
-    padding:25px;
-
-    background:#151515;
-
-    border-radius:18px;
-
-    color:#aaa;
-
-    font-size:16px;
-}
-
-footer a{
-
-    color:#ff2d75;
-
-    text-decoration:none;
-
-    font-weight:bold;
-}
-
-
-#toast.show{
-
-    opacity:1;
-
-    visibility:visible;
-
-    transform:translateX(-50%) translateY(0);
-
-}
-
-</style>
-
-<!-- Start of OpenWidget (www.openwidget.com) code -->
-<script>
-  window.__ow = window.__ow || {};
-  window.__ow.organizationId = "888cbfb1-23ce-4a7c-ba4b-9c423df3827b";
-  window.__ow.integration_name = "manual_settings";
-  window.__ow.product_name = "openwidget";   
-  ;(function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[OpenWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.openwidget.com/openwidget.js",t.head.appendChild(n)}};!n.__ow.asyncInit&&e.init(),n.OpenWidget=n.OpenWidget||e}(window,document,[].slice))
-</script>
-<noscript>You need to <a href="https://www.openwidget.com/enable-javascript" rel="noopener nofollow">enable JavaScript</a> to use the communication tool powered by <a href="https://www.openwidget.com/" rel="noopener nofollow" target="_blank">OpenWidget</a></noscript>
-<!-- End of OpenWidget code -->
-
-
-
-</div>
-      <div id="nav-widget">
-
-    <button id="goTop">
-        ↑
-    </button>
-
-    <button id="refreshPage">
-        ⟳
-    </button>
-
-    <button id="goBottom">
-        ↓
-    </button>
-
-</div>
-
-<div id="toast"></div>
-      
-
-<script>
+// ==========================================
+// COPY PROMPT
+// ==========================================
 
 async function copyPrompt(button){
 
-    let text =
-    button.getAttribute("data-text")
+    const text=button.dataset.text;
 
-    try{
+    if(!text){
 
-        await navigator.clipboard.writeText(text)
+        showToast("Prompt not found ❌");
 
-    }catch(err){
-
-        let textarea =
-        document.createElement("textarea")
-
-        textarea.value = text
-
-        document.body.appendChild(textarea)
-
-        textarea.select()
-
-        document.execCommand("copy")
-
-        document.body.removeChild(textarea)
+        return;
 
     }
 
-    /* SHOW TOAST */
+    try{
 
-    let toast =
-    document.getElementById("toast")
+        await navigator.clipboard.writeText(text);
 
-    toast.classList.add("show")
+    }catch(e){
+
+        const textarea=document.createElement("textarea");
+
+        textarea.value=text;
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        document.execCommand("copy");
+
+        document.body.removeChild(textarea);
+
+    }
+
+    showToast("Copied Successfully ✅");
+
+}
+
+
+
+// ==========================================
+// TOAST
+// ==========================================
+
+function showToast(message){
+
+    const toast=document.getElementById("toast");
+
+    if(!toast) return;
+
+    toast.innerHTML=message;
+
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer=setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },2000);
+
+}
+
+
+
+// ==========================================
+// AUTO PLAY VIDEOS
+// ==========================================
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    document.querySelectorAll("video").forEach(video=>{
+
+        video.muted=true;
+
+        video.loop=true;
+
+        video.playsInline=true;
+
+        video.play().catch(()=>{});
+
+    });
+
+});
+
+
+
+
+// ==========================================
+// INSTAGRAM POPUP
+// ==========================================
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    const popup=document.getElementById("insta-popup");
+
+    if(!popup) return;
+
+    if(sessionStorage.getItem("naikfx_popup")) return;
 
     setTimeout(()=>{
 
-        toast.classList.remove("show")
+        popup.classList.add("show");
 
-    },2000)
+    },400);
 
-}
+    setTimeout(()=>{
 
-    
+        popup.classList.remove("show");
 
-<style>
+    },3400);
 
-/* COPY BUTTON */
+    sessionStorage.setItem("naikfx_popup","true");
 
-.copy-btn{
+});
 
-    background:none;
 
-    border:none;
 
-    color:#00bfff;
 
-    font-size:18px;
+// ==========================================
+// GO TOP / GO BOTTOM / REFRESH
+// ==========================================
 
-    font-weight:bold;
+document.addEventListener("DOMContentLoaded",()=>{
 
-    cursor:pointer;
+    const topBtn=document.getElementById("goTop");
 
-    transition:0.3s;
-}
+    const bottomBtn=document.getElementById("goBottom");
 
-.copy-btn:hover{
+    const refreshBtn=document.getElementById("refreshPage");
 
-    color:white;
-}
+    if(!topBtn || !bottomBtn || !refreshBtn) return;
 
-/* TOAST */
+    function updateButtons(){
 
-#toast{
+        const scrollTop=window.scrollY;
 
-    position:fixed;
+        const pageHeight=document.documentElement.scrollHeight-window.innerHeight;
 
-    top:30px;
-    left:45%;
+        if(scrollTop>250){
 
-    background:#111;
+            topBtn.style.display="flex";
 
-    color:white;
+        }else{
 
-    padding:15px 25px;
+            topBtn.style.display="none";
 
-    border-radius:12px;
+        }
 
-    border:1px solid cyan;
+        if(scrollTop<pageHeight-250){
 
-    box-shadow:0 0 20px rgba(0,255,255,0.3);
+            bottomBtn.style.display="flex";
 
-    font-size:16px;
+        }else{
 
-    font-weight:bold;
+            bottomBtn.style.display="none";
 
-    opacity:0;
+        }
 
-    visibility:hidden;
+    }
 
-    transform:translateY(-20px);
+    updateButtons();
 
-    transition:0.4s ease;
+    window.addEventListener("scroll",updateButtons);
 
-    z-index:999999;
-}
+    topBtn.addEventListener("click",()=>{
 
-/* SHOW TOAST */
+        window.scrollTo({
 
-#toast.show{
+            top:0,
 
-    opacity:1;
+            behavior:"smooth"
 
-    visibility:visible;
+        });
 
-    transform:translateY(0);
-}
+    });
 
-</style>
+    bottomBtn.addEventListener("click",()=>{
+
+        window.scrollTo({
+
+            top:document.documentElement.scrollHeight,
+
+            behavior:"smooth"
+
+        });
+
+    });
+
+    refreshBtn.addEventListener("click",()=>{
+
+        location.reload();
+
+    });
+
+});
