@@ -1530,7 +1530,21 @@ async function copyPrompt(button){
 
 </div>
      </body>
+button.innerHTML =
+'<i class="fa-solid fa-check"></i> COPIED';
 
+button.style.background =
+"linear-gradient(90deg,#00ff88,#00c853)";
+
+setTimeout(()=>{
+
+button.innerHTML =
+'<i class="fa-solid fa-copy"></i> COPY';
+
+button.style.background =
+"linear-gradient(90deg,#7a4dff,#4a7dff)";
+
+},2000);
 </body>
 
 </html>
