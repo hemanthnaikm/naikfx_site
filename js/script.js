@@ -236,3 +236,43 @@ document.addEventListener("DOMContentLoaded",()=>{
     });
 
 });
+
+async function copyPrompt(button){
+
+    const text=button.dataset.text;
+
+    try{
+
+        await navigator.clipboard.writeText(text);
+
+    }
+
+    catch{
+
+        const textarea=document.createElement("textarea");
+
+        textarea.value=text;
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        document.execCommand("copy");
+
+        textarea.remove();
+
+    }
+
+    button.innerHTML="✅ Copied Successfully";
+
+    button.style.background="linear-gradient(90deg,#00c853,#00e676)";
+
+    setTimeout(()=>{
+
+        button.innerHTML="✨ Copy Prompt";
+
+        button.style.background="linear-gradient(90deg,#5b86ff,#b04cff)";
+
+    },2000);
+
+}
