@@ -276,3 +276,28 @@ async function copyPrompt(button){
     },2000);
 
 }
+
+
+document.querySelectorAll(".template-media").forEach(video=>{
+
+    video.addEventListener("loadedmetadata",()=>{
+
+        const ratio = video.videoWidth / video.videoHeight;
+
+        if(ratio > 1){
+
+            video.style.aspectRatio = "16/9";
+
+        }else if(ratio < 1){
+
+            video.style.aspectRatio = "9/16";
+
+        }else{
+
+            video.style.aspectRatio = "1/1";
+
+        }
+
+    });
+
+});
