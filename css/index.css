@@ -42,7 +42,7 @@ searchBar {
   
   height: 100%;
   
-  object-fit: cover;
+  object-fit: contain;
   
   display: block;
 }
@@ -55,7 +55,7 @@ searchBar {
   
   height: 100%;
   
-  object-fit: cover;
+  object-fit: contain;
   
   display: block;
 }
@@ -529,4 +529,12 @@ searchBar {
     display:flex;
     gap:12px;
 
+}
+
+.template-thumbnail{
+    width:100%;
+    height:auto;
+    display:block;
+    object-fit:contain;
+    background:#000;
 }
