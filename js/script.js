@@ -81,7 +81,33 @@ async function copyPrompt(button){
 
 }
 
+<script>
+document.querySelectorAll(".template-preview").forEach(frame => {
+    const media = frame.querySelector(".template-media");
 
+    if (!media) return;
+
+    function updateRatio() {
+        const width = media.videoWidth || media.naturalWidth;
+        const height = media.videoHeight || media.naturalHeight;
+
+        if (width && height) {
+            frame.style.setProperty(
+                "--media-ratio",
+                `${width} / ${height}`
+            );
+        }
+    }
+
+    if (media.tagName === "VIDEO") {
+        media.addEventListener("loadedmetadata", updateRatio);
+    } else {
+        media.addEventListener("load", updateRatio);
+    }
+
+    updateRatio();
+});
+</script>
 
 // ==========================================
 // TOAST
